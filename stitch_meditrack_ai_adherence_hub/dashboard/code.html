@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediTrack Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d5",
+                        "surface-container-high": "#1c2b3c",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-dim": "#051424",
+                        "background": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "on-secondary": "#2a3041",
+                        "on-secondary-fixed": "#151b2b",
+                        "secondary-fixed-dim": "#c0c6dc",
+                        "primary-container": "#508ff8",
+                        "on-tertiary-container": "#242939",
+                        "inverse-on-surface": "#233143",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#afb4ca",
+                        "tertiary-fixed-dim": "#c2c6db",
+                        "on-primary": "#002f68",
+                        "surface-container-lowest": "#010f1f",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c2c6db",
+                        "secondary-fixed": "#dde2f8",
+                        "on-tertiary": "#2b3040",
+                        "primary-fixed-dim": "#acc7ff",
+                        "surface-container-low": "#0d1c2d",
+                        "primary": "#acc7ff",
+                        "on-tertiary-fixed": "#161b2b",
+                        "outline": "#8c909e",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#c0c6dc",
+                        "on-primary-container": "#00285b",
+                        "error-container": "#93000a",
+                        "outline-variant": "#424753",
+                        "surface-tint": "#acc7ff",
+                        "surface": "#051424",
+                        "inverse-surface": "#d4e4fa",
+                        "surface-container": "#122131",
+                        "tertiary-container": "#8c90a4",
+                        "on-secondary-fixed-variant": "#404658",
+                        "tertiary-fixed": "#dee1f7",
+                        "secondary-container": "#404658",
+                        "surface-container-highest": "#273647",
+                        "on-background": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "inverse-primary": "#005bbf",
+                        "on-primary-fixed": "#001a40",
+                        "on-primary-fixed-variant": "#004492",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed-variant": "#414658"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "16px",
+                        "container-margin": "20px",
+                        "section-padding": "24px",
+                        "inline-gap": "12px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: #131929;
+            border: 1px solid #1E293B;
+            border-radius: 16px;
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- Top App Bar - Desktop Only -->
+<header class="hidden md:flex justify-between items-center px-container-margin h-16 w-full max-w-7xl mx-auto bg-surface dark:bg-surface border-b border-outline-variant docked full-width top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="menu">menu</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">MediTrack</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="font-label-md text-label-md text-primary dark:text-primary opacity-80 scale-95 transition-all" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">Medications</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">History</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">Reports</a>
+</nav>
+<div class="relative">
+<span class="material-symbols-outlined text-primary dark:text-primary cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin pt-section-padding md:pt-8 flex flex-col gap-section-padding">
+<!-- Header Section -->
+<section class="flex justify-between items-start md:hidden">
+<div>
+<h1 class="font-headline-xl text-headline-xl mb-1">Good morning, Alex 👋</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Thursday, 28 Aug 2026</p>
+</div>
+<div class="relative p-2 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-2 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-container"></span>
+</div>
+</section>
+<!-- Desktop Header Variation -->
+<section class="hidden md:block">
+<h1 class="font-headline-xl text-headline-xl mb-1">Good morning, Alex 👋</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Thursday, 28 Aug 2026</p>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-section-padding">
+<!-- Left Column (Overview & Next) -->
+<div class="md:col-span-5 flex flex-col gap-stack-gap">
+<!-- Adherence Summary Card -->
+<div class="glass-card p-card-padding">
+<h2 class="font-headline-md text-headline-md mb-6">Today's Adherence</h2>
+<div class="flex items-center justify-between">
+<!-- Progress Ring -->
+<div class="relative w-32 h-32 flex-shrink-0">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-[#1E293B] stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-[#4F8EF7] progress-ring-circle stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-headline-lg text-headline-lg text-primary">75%</span>
+</div>
+</div>
+<!-- Mini Stat Chips -->
+<div class="flex flex-col gap-2 w-full ml-6">
+<div class="flex justify-between items-center bg-[#1E293B]/30 px-3 py-2 rounded-lg border border-[#1E293B]">
+<span class="font-label-md text-label-md text-[#4ade80] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span> Verified</span>
+<span class="font-headline-md text-headline-md">3</span>
+</div>
+<div class="flex justify-between items-center bg-[#1E293B]/30 px-3 py-2 rounded-lg border border-[#1E293B]">
+<span class="font-label-md text-label-md text-[#fbbf24] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="help">help</span> Uncertain</span>
+<span class="font-headline-md text-headline-md">1</span>
+</div>
+<div class="flex justify-between items-center bg-[#1E293B]/30 px-3 py-2 rounded-lg border border-[#1E293B]">
+<span class="font-label-md text-label-md text-[#f87171] flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="error">error</span> Missed</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant">0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Next Medication Card -->
+<div class="glass-card p-card-padding bg-gradient-to-br from-[#131929] to-[#1c2b3c] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+                            Next Medication
+                        </h2>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full font-label-md text-label-md border border-primary/30">in 2h 15m</span>
+</div>
+<div class="flex gap-4 items-center">
+<div class="w-14 h-14 bg-surface-container rounded-xl flex items-center justify-center border border-outline-variant flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[32px]" data-icon="medication">medication</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg mb-1">Medicine B</h3>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-md text-body-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="nest_clock_farsight_analog">nest_clock_farsight_analog</span> 01:00 PM</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="inventory_2">inventory_2</span> Box 2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Alerts -->
+<div class="glass-card p-card-padding border-error/30 bg-error-container/10">
+<h2 class="font-headline-md text-headline-md mb-3 flex items-center gap-2 text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+                        Recent Alerts
+                    </h2>
+<div class="flex items-center justify-between p-3 bg-surface rounded-lg border border-error/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="notifications_active">notifications_active</span>
+<div>
+<p class="font-label-md text-label-md font-semibold">Missed Medication</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Medicine A • 09:00 AM</p>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Review</button>
+</div>
+</div>
+</div>
+<!-- Right Column (Schedule) -->
+<div class="md:col-span-7">
+<div class="glass-card p-card-padding h-full">
+<div class="flex justify-between items-center mb-6 border-b border-[#1E293B] pb-4">
+<h2 class="font-headline-md text-headline-md">Today's Schedule</h2>
+<button class="font-label-sm text-label-sm text-primary bg-[#1E293B] px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">See All</button>
+</div>
+<div class="flex flex-col gap-0">
+<!-- List Item 1: Verified -->
+<div class="flex items-center py-4 border-b border-[#1E293B] group hover:bg-[#1E293B]/20 transition-colors px-2 -mx-2 rounded-lg">
+<div class="w-20 flex-shrink-0 text-center border-r border-[#1E293B] pr-4 mr-4">
+<p class="font-headline-md text-headline-md">08:00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">AM</p>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg font-semibold mb-1">Medicine A</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="inventory_2">inventory_2</span> Box 1
+                                </p>
+</div>
+<div class="flex-shrink-0 ml-4">
+<span class="bg-[#4ade80]/15 border border-[#4ade80] text-[#4ade80] px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Verified
+                                </span>
+</div>
+</div>
+<!-- List Item 2: Upcoming -->
+<div class="flex items-center py-4 border-b border-[#1E293B] group hover:bg-[#1E293B]/20 transition-colors px-2 -mx-2 rounded-lg relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full"></div>
+<div class="w-20 flex-shrink-0 text-center border-r border-[#1E293B] pr-4 mr-4">
+<p class="font-headline-md text-headline-md">01:00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PM</p>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg font-semibold mb-1">Medicine B</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="inventory_2">inventory_2</span> Box 2
+                                </p>
+</div>
+<div class="flex-shrink-0 ml-4">
+<span class="bg-primary/15 border border-primary text-primary px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> Upcoming
+                                </span>
+</div>
+</div>
+<!-- List Item 3: Uncertain -->
+<div class="flex items-center py-4 border-b border-[#1E293B] group hover:bg-[#1E293B]/20 transition-colors px-2 -mx-2 rounded-lg">
+<div class="w-20 flex-shrink-0 text-center border-r border-[#1E293B] pr-4 mr-4">
+<p class="font-headline-md text-headline-md">06:00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PM</p>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg font-semibold mb-1">Medicine C</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="inventory_2">inventory_2</span> Box 3
+                                </p>
+</div>
+<div class="flex-shrink-0 ml-4">
+<span class="bg-[#fbbf24]/15 border border-[#fbbf24] text-[#fbbf24] px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="help">help</span> Uncertain
+                                </span>
+</div>
+</div>
+<!-- List Item 4: Not Detected -->
+<div class="flex items-center py-4 group hover:bg-[#1E293B]/20 transition-colors px-2 -mx-2 rounded-lg opacity-60">
+<div class="w-20 flex-shrink-0 text-center border-r border-[#1E293B] pr-4 mr-4">
+<p class="font-headline-md text-headline-md">10:00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PM</p>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg font-semibold mb-1">Medicine D</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="inventory_2">inventory_2</span> Box 4
+                                </p>
+</div>
+<div class="flex-shrink-0 ml-4">
+<span class="bg-outline/15 border border-outline text-outline px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="visibility_off">visibility_off</span> Not Detected
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar - Mobile Only -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-20 pb-safe px-4 bg-surface-container dark:bg-surface-container border-t border-outline-variant shadow-lg z-50">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-110 duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="medication">medication</span>
+<span class="font-label-sm text-label-sm mt-1">Medications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

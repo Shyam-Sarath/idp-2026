@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caregiver Monitoring Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c2c6d5",
+                      "surface-container-high": "#1c2b3c",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-dim": "#051424",
+                      "background": "#051424",
+                      "surface-bright": "#2c3a4c",
+                      "on-secondary": "#2a3041",
+                      "on-secondary-fixed": "#151b2b",
+                      "secondary-fixed-dim": "#c0c6dc",
+                      "primary-container": "#508ff8",
+                      "on-tertiary-container": "#242939",
+                      "inverse-on-surface": "#233143",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#afb4ca",
+                      "tertiary-fixed-dim": "#c2c6db",
+                      "on-primary": "#002f68",
+                      "surface-container-lowest": "#010f1f",
+                      "error": "#ffb4ab",
+                      "tertiary": "#c2c6db",
+                      "secondary-fixed": "#dde2f8",
+                      "on-tertiary": "#2b3040",
+                      "primary-fixed-dim": "#acc7ff",
+                      "surface-container-low": "#0d1c2d",
+                      "primary": "#acc7ff",
+                      "on-tertiary-fixed": "#161b2b",
+                      "outline": "#8c909e",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#c0c6dc",
+                      "on-primary-container": "#00285b",
+                      "error-container": "#93000a",
+                      "outline-variant": "#424753",
+                      "surface-tint": "#acc7ff",
+                      "surface": "#051424",
+                      "inverse-surface": "#d4e4fa",
+                      "surface-container": "#122131",
+                      "tertiary-container": "#8c90a4",
+                      "on-secondary-fixed-variant": "#404658",
+                      "tertiary-fixed": "#dee1f7",
+                      "secondary-container": "#404658",
+                      "surface-container-highest": "#273647",
+                      "on-background": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "inverse-primary": "#005bbf",
+                      "on-primary-fixed": "#001a40",
+                      "on-primary-fixed-variant": "#004492",
+                      "surface-variant": "#273647",
+                      "on-tertiary-fixed-variant": "#414658"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-padding": "16px",
+                      "container-margin": "20px",
+                      "section-padding": "24px",
+                      "inline-gap": "12px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "30px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(19, 25, 41, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #1E293B;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-0 font-body-md flex flex-col md:flex-row">
+<!-- Top Navigation Container (Web) / Shell Wrapper (Mobile) -->
+<div class="hidden md:flex w-64 flex-col border-r border-outline-variant bg-surface-container h-screen sticky top-0">
+<div class="p-6">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">MediTrack</h1>
+</div>
+<nav class="flex-1 px-4 flex flex-col gap-2 mt-8">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                 Dashboard
+             </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                 Patients
+             </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                 Reports
+             </a>
+</nav>
+</div>
+<!-- Main Content Canvas -->
+<div class="flex-1 max-w-7xl mx-auto w-full flex flex-col">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden bg-surface dark:bg-surface text-primary dark:text-primary border-b border-outline-variant flex justify-between items-center px-container-margin h-16 w-full docked full-width top-0 sticky z-40 shadow-sm">
+<button class="text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">MediTrack</h1>
+<button class="text-on-surface-variant p-2 -mr-2 rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</header>
+<!-- Page Header -->
+<div class="px-container-margin py-section-padding flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-tertiary-container uppercase tracking-wider mb-1">Caregiver View</p>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Monitoring: Sarah Jenkins</h2>
+</div>
+<button class="flex items-center gap-2 border border-outline-variant bg-surface rounded-lg px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="swap_horiz">swap_horiz</span>
+                Switch Patient
+            </button>
+</div>
+<!-- Dashboard Grid -->
+<main class="px-container-margin flex-1 flex flex-col gap-section-padding pb-section-padding">
+<!-- Bento Grid Top Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-gap">
+<!-- Patient Summary Card (Spans 1/3) -->
+<div class="glass-panel rounded-xl p-card-padding flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent z-0"></div>
+<div class="relative z-10 w-24 h-24 mb-4">
+<svg class="w-24 h-24 progress-ring" viewbox="0 0 100 100">
+<circle class="text-surface-container-high stroke-current" cx="50" cy="50" fill="transparent" r="44" stroke-width="6"></circle>
+<circle class="text-primary stroke-current progress-ring-circle" cx="50" cy="50" fill="transparent" r="44" stroke-dasharray="276.46" stroke-dashoffset="33.175" stroke-linecap="round" stroke-width="6"></circle> <!-- 88% -->
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-surface" data-alt="A close-up portrait of an elderly woman with short grey hair, wearing glasses and a light blue cardigan, smiling warmly in a well-lit, modern living room setting. The image should be highly detailed, realistic, and convey a sense of calm and care, aligning with a premium healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtso6l9tcLOOSxlQDT1M1p8xgS1f7fqnvOSFjqmx8w39uCFw1G5Yf6SGfZbjUSqubduRMN_2rGBbrpV87PijjPGpRxWQSrC1dCu799yQk5eLUOBS1ZPgnAtxcs9aFtz5tkH0aDQx4nH-EEwT14nHA_W7wKa75uI3w00JQ4Jkkk_bypRLY_p6HOGFihPbFea917_q_Eom5DKzc_2zJOp7cG7Ey7w0Y_OvV9V1r6Bi9FdvadukCa"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1 z-10">Sarah Jenkins</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4 z-10">88% Adherence Rate</p>
+<div class="bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 flex items-center gap-2 z-10">
+<div class="w-2 h-2 rounded-full bg-[#10B981]"></div>
+<span class="font-label-sm text-label-sm text-[#10B981]">Last event logged 2 hrs ago</span>
+</div>
+</div>
+<!-- Weekly Snapshot (Spans 2/3) -->
+<div class="glass-panel rounded-xl p-card-padding lg:col-span-2 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Snapshot</h3>
+<a class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:text-primary-fixed transition-colors" href="#">
+                            View Full Report <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+<div class="bg-surface-container/50 rounded-lg p-4 border border-outline-variant/50 flex flex-col justify-center">
+<span class="material-symbols-outlined text-tertiary-container mb-2" data-icon="medication">medication</span>
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1">24</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Doses Taken</p>
+</div>
+<div class="bg-surface-container/50 rounded-lg p-4 border border-outline-variant/50 flex flex-col justify-center">
+<span class="material-symbols-outlined text-error mb-2" data-icon="warning">warning</span>
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1">2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Missed Doses</p>
+</div>
+<div class="bg-surface-container/50 rounded-lg p-4 border border-outline-variant/50 flex flex-col justify-center">
+<span class="material-symbols-outlined text-[#10B981] mb-2" data-icon="check_circle">check_circle</span>
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1">92%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Avg Mood</p>
+</div>
+<div class="bg-surface-container/50 rounded-lg p-4 border border-outline-variant/50 flex flex-col justify-center relative overflow-hidden">
+<!-- Small abstract chart graphic placeholder -->
+<div class="absolute bottom-0 left-0 right-0 h-1/2 opacity-20 pointer-events-none" style="background: linear-gradient(180deg, transparent 0%, var(--tw-colors-primary) 100%); clip-path: polygon(0 100%, 0 80%, 20% 60%, 40% 70%, 60% 30%, 80% 50%, 100% 10%, 100% 100%);"></div>
+<span class="material-symbols-outlined text-primary mb-2 relative z-10" data-icon="trending_up">trending_up</span>
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1 relative z-10">+4%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant relative z-10">vs Last Week</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Events & Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-gap">
+<!-- Today's Events -->
+<div class="glass-panel rounded-xl p-card-padding flex flex-col h-full">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+                            Today's Schedule
+                        </h3>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Event Card 1 (Completed) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#10B981]"></div>
+<div class="bg-[#10B981]/10 p-2 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-[#10B981]" data-icon="check">check</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface font-medium truncate">Lisinopril 10mg</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Morning Dose w/ Food</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="font-label-md text-label-md text-on-surface">08:00 AM</p>
+<p class="font-label-sm text-label-sm text-[#10B981]">Taken 08:05</p>
+</div>
+</div>
+<!-- Event Card 2 (Upcoming) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="bg-primary/10 p-2 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface font-medium truncate">Metformin 500mg</p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Evening Dose</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="font-label-md text-label-md text-on-surface">06:00 PM</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">In 4 hrs</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Alerts -->
+<div class="glass-panel rounded-xl p-card-padding flex flex-col h-full border-error/30">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="notifications_active">notifications_active</span>
+                            Recent Alerts
+                        </h3>
+<span class="bg-error/20 text-error font-label-sm text-label-sm px-2 py-0.5 rounded-full border border-error/50">2 Unread</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Alert Item 1 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-error/30 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="error">error</span>
+<div>
+<h4 class="font-label-md text-label-md text-error mb-1">Missed Dose</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Sarah missed her 12:00 PM Vitamin D supplement.</p>
+<p class="font-label-sm text-label-sm text-tertiary-container">2 hours ago</p>
+</div>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" data-icon="info">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Prescription Refill</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Lisinopril prescription needs to be refilled in 3 days.</p>
+<p class="font-label-sm text-label-sm text-tertiary-container">Yesterday, 4:30 PM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container border-t border-outline-variant shadow-lg fixed bottom-0 w-full flex justify-around items-center h-20 pb-safe px-4 z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:text-primary transition-colors scale-110 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm mt-1">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

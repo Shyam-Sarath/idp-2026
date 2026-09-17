@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Medication - MediTrack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#c2c6d5",
+                    "surface-container-high": "#1c2b3c",
+                    "primary-fixed": "#d7e2ff",
+                    "surface-dim": "#051424",
+                    "background": "#051424",
+                    "surface-bright": "#2c3a4c",
+                    "on-secondary": "#2a3041",
+                    "on-secondary-fixed": "#151b2b",
+                    "secondary-fixed-dim": "#c0c6dc",
+                    "primary-container": "#508ff8",
+                    "on-tertiary-container": "#242939",
+                    "inverse-on-surface": "#233143",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#afb4ca",
+                    "tertiary-fixed-dim": "#c2c6db",
+                    "on-primary": "#002f68",
+                    "surface-container-lowest": "#010f1f",
+                    "error": "#ffb4ab",
+                    "tertiary": "#c2c6db",
+                    "secondary-fixed": "#dde2f8",
+                    "on-tertiary": "#2b3040",
+                    "primary-fixed-dim": "#acc7ff",
+                    "surface-container-low": "#0d1c2d",
+                    "primary": "#acc7ff",
+                    "on-tertiary-fixed": "#161b2b",
+                    "outline": "#8c909e",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#c0c6dc",
+                    "on-primary-container": "#00285b",
+                    "error-container": "#93000a",
+                    "outline-variant": "#424753",
+                    "surface-tint": "#acc7ff",
+                    "surface": "#051424",
+                    "inverse-surface": "#d4e4fa",
+                    "surface-container": "#122131",
+                    "tertiary-container": "#8c90a4",
+                    "on-secondary-fixed-variant": "#404658",
+                    "tertiary-fixed": "#dee1f7",
+                    "secondary-container": "#404658",
+                    "surface-container-highest": "#273647",
+                    "on-background": "#d4e4fa",
+                    "on-surface": "#d4e4fa",
+                    "inverse-primary": "#005bbf",
+                    "on-primary-fixed": "#001a40",
+                    "on-primary-fixed-variant": "#004492",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed-variant": "#414658"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "16px",
+                    "container-margin": "20px",
+                    "section-padding": "24px",
+                    "inline-gap": "12px",
+                    "stack-gap": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0F1E; /* Level 0 Background */
+            color: #d4e4fa; /* on-background */
+        }
+        
+        .card-surface {
+            background-color: #131929; /* Level 1 */
+            border: 1px solid #1E293B;
+        }
+
+        .input-field {
+            background-color: #131929;
+            border: 1px solid #1E293B;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus-within {
+            border-color: #4F8EF7; /* Primary container / accent equivalent */
+        }
+        
+        /* Custom radio button styles for frequency */
+        .frequency-radio:checked + div {
+            background-color: rgba(79, 142, 247, 0.15); /* Primary with opacity */
+            border-color: #4F8EF7;
+            color: #4F8EF7;
+        }
+
+        /* Compartment selector styles */
+        .compartment-checkbox:checked + div {
+            background-color: #4F8EF7;
+            color: white;
+            border-color: #4F8EF7;
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased min-h-screen flex flex-col items-center">
+<div class="w-full max-w-[480px] bg-[#0A0F1E] min-h-screen flex flex-col relative shadow-2xl">
+<!-- Header - Transactional Screen, Shell Navigation Suppressed as per instructions -->
+<header class="flex justify-between items-center px-container-margin h-16 w-full card-surface border-b border-[#1E293B] sticky top-0 z-10 bg-[#131929]">
+<button aria-label="Back" class="text-primary p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Add Medication</h1>
+<button class="font-label-md text-label-md text-primary font-semibold hover:text-primary-fixed transition-colors">
+                Save
+            </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-container-margin py-section-padding pb-32">
+<form class="flex flex-col gap-stack-gap">
+<!-- 1. Medicine Name -->
+<div class="card-surface rounded-xl p-card-padding">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="medName">Medicine Name</label>
+<div class="input-field rounded-[12px] flex items-center px-3 py-2">
+<span class="material-symbols-outlined text-outline mr-2 text-[20px]">medication</span>
+<input class="bg-transparent border-none w-full text-on-surface font-body-lg focus:ring-0 p-0 placeholder-outline-variant outline-none" id="medName" placeholder="e.g. Amoxicillin" type="text"/>
+</div>
+</div>
+<!-- 2. Frequency Selector -->
+<div class="card-surface rounded-xl p-card-padding">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3">Frequency</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="relative cursor-pointer">
+<input checked="" class="frequency-radio sr-only" name="frequency" type="radio" value="daily"/>
+<div class="card-surface rounded-[12px] py-3 text-center border font-label-md text-label-md text-on-surface transition-colors">
+                                Daily
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="frequency-radio sr-only" name="frequency" type="radio" value="twice"/>
+<div class="card-surface rounded-[12px] py-3 text-center border font-label-md text-label-md text-on-surface transition-colors">
+                                Twice Daily
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="frequency-radio sr-only" name="frequency" type="radio" value="weekly"/>
+<div class="card-surface rounded-[12px] py-3 text-center border font-label-md text-label-md text-on-surface transition-colors">
+                                Weekly
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="frequency-radio sr-only" name="frequency" type="radio" value="custom"/>
+<div class="card-surface rounded-[12px] py-3 text-center border font-label-md text-label-md text-on-surface transition-colors">
+                                Custom
+                            </div>
+</label>
+</div>
+</div>
+<!-- 3. Scheduled Time -->
+<div class="card-surface rounded-xl p-card-padding">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="medTime">Scheduled Time</label>
+<div class="input-field rounded-[12px] flex items-center px-3 py-2">
+<span class="material-symbols-outlined text-outline mr-2 text-[20px]">schedule</span>
+<input class="bg-transparent border-none w-full text-on-surface font-body-lg focus:ring-0 p-0 outline-none" id="medTime" style="color-scheme: dark;" type="time" value="08:00"/>
+</div>
+</div>
+<!-- 4. Compartment Selector -->
+<div class="card-surface rounded-xl p-card-padding">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3 flex items-center justify-between">
+<span>Pillbox Compartment</span>
+<span class="font-label-sm text-label-sm text-outline">Select one or more</span>
+</label>
+<div class="grid grid-cols-3 gap-3">
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="1"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                1
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="2"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                2
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="3"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                3
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="4"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                4
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="5"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                5
+                            </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="compartment-checkbox sr-only" name="compartment" type="checkbox" value="6"/>
+<div class="card-surface aspect-square rounded-[12px] flex items-center justify-center border font-headline-md text-headline-md text-on-surface transition-colors">
+                                6
+                            </div>
+</label>
+</div>
+</div>
+<!-- 5. Notes -->
+<div class="card-surface rounded-xl p-card-padding mb-4">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="medNotes">Instructions / Notes</label>
+<div class="input-field rounded-[12px] p-1">
+<textarea class="bg-transparent border-none w-full text-on-surface font-body-lg focus:ring-0 p-2 placeholder-outline-variant outline-none resize-none" id="medNotes" placeholder="e.g. Take with food" rows="3"></textarea>
+</div>
+</div>
+</form>
+</main>
+<!-- Bottom CTA Fixed -->
+<div class="fixed bottom-0 w-full max-w-[480px] p-container-margin bg-[#0A0F1E]/80 backdrop-blur-md border-t border-[#1E293B] pb-safe z-20">
+<button class="w-full bg-[#4F8EF7] text-white font-label-md text-label-md py-4 rounded-full flex items-center justify-center gap-2 active:bg-[#005bbf] transition-colors shadow-lg">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                Save Medication
+            </button>
+</div>
+</div>
+</body></html>

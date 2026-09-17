@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medication Detail - MediTrack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-surface-variant": "#c2c6d5",
+                            "surface-container-high": "#1c2b3c",
+                            "primary-fixed": "#d7e2ff",
+                            "surface-dim": "#051424",
+                            "background": "#051424",
+                            "surface-bright": "#2c3a4c",
+                            "on-secondary": "#2a3041",
+                            "on-secondary-fixed": "#151b2b",
+                            "secondary-fixed-dim": "#c0c6dc",
+                            "primary-container": "#508ff8",
+                            "on-tertiary-container": "#242939",
+                            "inverse-on-surface": "#233143",
+                            "on-error": "#690005",
+                            "on-secondary-container": "#afb4ca",
+                            "tertiary-fixed-dim": "#c2c6db",
+                            "on-primary": "#002f68",
+                            "surface-container-lowest": "#010f1f",
+                            "error": "#ffb4ab",
+                            "tertiary": "#c2c6db",
+                            "secondary-fixed": "#dde2f8",
+                            "on-tertiary": "#2b3040",
+                            "primary-fixed-dim": "#acc7ff",
+                            "surface-container-low": "#0d1c2d",
+                            "primary": "#acc7ff",
+                            "on-tertiary-fixed": "#161b2b",
+                            "outline": "#8c909e",
+                            "on-error-container": "#ffdad6",
+                            "secondary": "#c0c6dc",
+                            "on-primary-container": "#00285b",
+                            "error-container": "#93000a",
+                            "outline-variant": "#424753",
+                            "surface-tint": "#acc7ff",
+                            "surface": "#051424",
+                            "inverse-surface": "#d4e4fa",
+                            "surface-container": "#122131",
+                            "tertiary-container": "#8c90a4",
+                            "on-secondary-fixed-variant": "#404658",
+                            "tertiary-fixed": "#dee1f7",
+                            "secondary-container": "#404658",
+                            "surface-container-highest": "#273647",
+                            "on-background": "#d4e4fa",
+                            "on-surface": "#d4e4fa",
+                            "inverse-primary": "#005bbf",
+                            "on-primary-fixed": "#001a40",
+                            "on-primary-fixed-variant": "#004492",
+                            "surface-variant": "#273647",
+                            "on-tertiary-fixed-variant": "#414658"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "card-padding": "16px",
+                            "container-margin": "20px",
+                            "section-padding": "24px",
+                            "inline-gap": "12px",
+                            "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                            "headline-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "headline-xl": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "body-md": ["Inter"],
+                            "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+                            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-xl": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-safe">
+<!-- Top Navigation for Sub-page (Transactional/Task-focused, so standard global nav is suppressed) -->
+<header class="sticky top-0 z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-container-margin h-16 w-full max-w-7xl mx-auto">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex-1 text-center font-headline-md text-headline-md text-primary">
+            Lisinopril 10mg
+        </div>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto p-container-margin space-y-stack-gap">
+<!-- Status Banner -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-card-padding flex items-start gap-4 shadow-lg shadow-black/20">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-[32px] text-primary icon-fill" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Verified Taken</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Medication successfully dispensed and removed from compartment according to schedule.</p>
+</div>
+</div>
+<!-- Bento Grid for Details -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-gap">
+<!-- Schedule Info -->
+<div class="bg-[#131929] border border-[#1E293B] rounded-[16px] p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="calendar_clock">calendar_clock</span>
+                    Schedule Info
+                </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-[#1E293B] pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Time</span>
+<span class="font-body-md text-body-md text-on-surface">08:00 AM</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#1E293B] pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Frequency</span>
+<span class="font-body-md text-body-md text-on-surface">Daily</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Compartment</span>
+<div class="bg-primary/15 border border-primary text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">
+                            Slot A2
+                        </div>
+</div>
+</div>
+</div>
+<!-- Event Info -->
+<div class="bg-[#131929] border border-[#1E293B] rounded-[16px] p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="sensors">sensors</span>
+                    Event Info
+                </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-[#1E293B] pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Detected At</span>
+<span class="font-body-md text-body-md text-on-surface">08:05 AM today</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#1E293B] pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Dispenser</span>
+<span class="font-body-md text-body-md text-on-surface">Main Kitchen Unit</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Anomaly Status</span>
+<span class="font-body-md text-body-md text-outline">None</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Summary (Warning Case Example) -->
+<div class="bg-error-container/20 border border-error/30 rounded-[16px] p-card-padding">
+<h3 class="font-headline-md text-headline-md text-error mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined icon-fill" data-icon="warning">warning</span>
+                Unusual Timing Detected
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Medication was taken 45 minutes later than the scheduled time. This event has been logged for review.</p>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="flex-1 bg-transparent border border-[#1E293B] text-[#F1F5F9] font-label-md text-label-md py-3 px-4 rounded-lg hover:bg-surface-container-high transition-colors text-center">
+                View Full History
+            </button>
+<button class="flex-1 bg-[#4F8EF7] text-white font-label-md text-label-md py-3 px-4 rounded-lg hover:bg-[#3d7be3] transition-colors shadow-lg shadow-[#4F8EF7]/20 text-center">
+                Edit Medication
+            </button>
+</div>
+</main>
+</body></html>

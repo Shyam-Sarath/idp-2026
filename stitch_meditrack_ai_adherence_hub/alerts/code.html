@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediTrack - Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d5",
+                        "surface-container-high": "#1c2b3c",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-dim": "#051424",
+                        "background": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "on-secondary": "#2a3041",
+                        "on-secondary-fixed": "#151b2b",
+                        "secondary-fixed-dim": "#c0c6dc",
+                        "primary-container": "#508ff8",
+                        "on-tertiary-container": "#242939",
+                        "inverse-on-surface": "#233143",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#afb4ca",
+                        "tertiary-fixed-dim": "#c2c6db",
+                        "on-primary": "#002f68",
+                        "surface-container-lowest": "#010f1f",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c2c6db",
+                        "secondary-fixed": "#dde2f8",
+                        "on-tertiary": "#2b3040",
+                        "primary-fixed-dim": "#acc7ff",
+                        "surface-container-low": "#0d1c2d",
+                        "primary": "#acc7ff",
+                        "on-tertiary-fixed": "#161b2b",
+                        "outline": "#8c909e",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#c0c6dc",
+                        "on-primary-container": "#00285b",
+                        "error-container": "#93000a",
+                        "outline-variant": "#424753",
+                        "surface-tint": "#acc7ff",
+                        "surface": "#051424",
+                        "inverse-surface": "#d4e4fa",
+                        "surface-container": "#122131",
+                        "tertiary-container": "#8c90a4",
+                        "on-secondary-fixed-variant": "#404658",
+                        "tertiary-fixed": "#dee1f7",
+                        "secondary-container": "#404658",
+                        "surface-container-highest": "#273647",
+                        "on-background": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "inverse-primary": "#005bbf",
+                        "on-primary-fixed": "#001a40",
+                        "on-primary-fixed-variant": "#004492",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed-variant": "#414658"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "16px",
+                        "container-margin": "20px",
+                        "section-padding": "24px",
+                        "inline-gap": "12px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0A0F1E; }
+        .bg-surface-level-1 { background-color: #131929; border: 1px solid #1E293B; }
+        .glassmorphic { background: rgba(19, 25, 41, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(30, 41, 59, 0.5); }
+    </style>
+</head>
+<body class="text-on-surface font-body-md min-h-screen pb-24 md:pb-0 pt-16 md:pt-20 antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant flat no shadows docked full-width top-0 z-40 fixed w-full">
+<div class="flex justify-between items-center px-container-margin h-16 w-full max-w-7xl mx-auto">
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">
+                MediTrack
+            </div>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-section-padding space-y-section-padding">
+<!-- Header Section -->
+<section class="flex justify-between items-end mb-stack-gap">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Alerts</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review recent notifications and anomalies.</p>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors flex items-center gap-1 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">done_all</span>
+                Mark All Read
+            </button>
+</section>
+<!-- Filter Tabs -->
+<nav class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-container-margin px-container-margin md:mx-0 md:px-0 mb-stack-gap snap-x">
+<button class="snap-start shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all">
+                All
+            </button>
+<button class="snap-start shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">
+                Missed
+            </button>
+<button class="snap-start shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">
+                Uncertain
+            </button>
+<button class="snap-start shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">
+                Anomalies
+            </button>
+<button class="snap-start shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">
+                Delayed
+            </button>
+</nav>
+<!-- Alert List -->
+<section class="flex flex-col gap-3">
+<!-- Alert Card: Missed -->
+<article class="bg-surface-level-1 rounded-xl p-card-padding relative overflow-hidden group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<!-- Unread Indicator -->
+<div class="absolute top-4 right-4 w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div class="flex gap-4">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-error/15 border border-error text-error">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate pr-6">Missed Medication</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">10 mins ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Lisinopril 10mg scheduled for 8:00 AM was not logged. Please update adherence log.</p>
+</div>
+</div>
+</article>
+<!-- Alert Card: Anomaly -->
+<article class="bg-surface-level-1 rounded-xl p-card-padding relative overflow-hidden group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-error-container"></div>
+<!-- Unread Indicator -->
+<div class="absolute top-4 right-4 w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div class="flex gap-4">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-error-container/15 border border-error-container text-error-container">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate pr-6">Heart Rate Anomaly</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">2 hrs ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Unusual spike detected: 110 BPM while resting. Consider reviewing sensor data.</p>
+</div>
+</div>
+</article>
+<!-- Alert Card: Uncertain -->
+<article class="bg-surface-level-1 rounded-xl p-card-padding relative overflow-hidden group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex gap-4">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-secondary/15 border border-secondary text-secondary">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate pr-6">Uncertain Log Entry</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Yesterday</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Vague symptoms reported: "Felt dizzy". Please provide more context if possible.</p>
+</div>
+</div>
+</article>
+<!-- Alert Card: Delayed -->
+<article class="bg-surface-level-1 rounded-xl p-card-padding relative overflow-hidden group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-outline"></div>
+<div class="flex gap-4">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-outline/15 border border-outline text-outline">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface truncate pr-6">Refill Delayed</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">2 days ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Pharmacy notified that Atorvastatin 20mg refill is delayed by 24 hours.</p>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container border-t border-outline-variant shadow-lg docked full-width bottom-0 z-50 fixed bottom-0 w-full flex justify-around items-center h-20 pb-safe px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="medication">medication</span>
+<span class="font-label-sm text-label-sm">Medications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-110 duration-200 w-16 active" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="bar_chart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+</nav>
+</body></html>

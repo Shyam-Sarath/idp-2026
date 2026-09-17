@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports - MediTrack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c2c6d5",
+                      "surface-container-high": "#1c2b3c",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-dim": "#051424",
+                      "background": "#051424",
+                      "surface-bright": "#2c3a4c",
+                      "on-secondary": "#2a3041",
+                      "on-secondary-fixed": "#151b2b",
+                      "secondary-fixed-dim": "#c0c6dc",
+                      "primary-container": "#508ff8",
+                      "on-tertiary-container": "#242939",
+                      "inverse-on-surface": "#233143",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#afb4ca",
+                      "tertiary-fixed-dim": "#c2c6db",
+                      "on-primary": "#002f68",
+                      "surface-container-lowest": "#010f1f",
+                      "error": "#ffb4ab",
+                      "tertiary": "#c2c6db",
+                      "secondary-fixed": "#dde2f8",
+                      "on-tertiary": "#2b3040",
+                      "primary-fixed-dim": "#acc7ff",
+                      "surface-container-low": "#0d1c2d",
+                      "primary": "#acc7ff",
+                      "on-tertiary-fixed": "#161b2b",
+                      "outline": "#8c909e",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#c0c6dc",
+                      "on-primary-container": "#00285b",
+                      "error-container": "#93000a",
+                      "outline-variant": "#424753",
+                      "surface-tint": "#acc7ff",
+                      "surface": "#051424",
+                      "inverse-surface": "#d4e4fa",
+                      "surface-container": "#122131",
+                      "tertiary-container": "#8c90a4",
+                      "on-secondary-fixed-variant": "#404658",
+                      "tertiary-fixed": "#dee1f7",
+                      "secondary-container": "#404658",
+                      "surface-container-highest": "#273647",
+                      "on-background": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "inverse-primary": "#005bbf",
+                      "on-primary-fixed": "#001a40",
+                      "on-primary-fixed-variant": "#004492",
+                      "surface-variant": "#273647",
+                      "on-tertiary-fixed-variant": "#414658"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-padding": "16px",
+                      "container-margin": "20px",
+                      "section-padding": "24px",
+                      "inline-gap": "12px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #0A0F1E; }
+        .glass-panel {
+            background-color: #131929;
+            border: 1px solid #1E293B;
+            border-radius: 16px;
+        }
+        .circular-chart { display: block; margin: 0 auto; max-width: 80%; max-height: 250px; }
+        .circle-bg { fill: none; stroke: #1E293B; stroke-width: 3.8; }
+        .circle { fill: none; stroke-width: 2.8; stroke-linecap: round; animation: progress 1s ease-out forwards; }
+        @keyframes progress { 0% { stroke-dasharray: 0 100; } }
+        .bar-chart-container { display: flex; align-items: flex-end; justify-content: space-between; height: 150px; padding-top: 20px;}
+        .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; height: 100%; gap: 8px;}
+        .bar-wrapper { width: 12px; border-radius: 999px; background-color: #1E293B; height: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;}
+        .bar-fill { width: 100%; border-radius: 999px; }
+        .bar-fill.success { background-color: #508ff8; }
+        .bar-fill.error { background-color: #ffb4ab; }
+      </style>
+</head>
+<body class="text-on-surface antialiased font-body-md pb-24">
+<!-- TopAppBar (Web Desktop) / Hidden on Mobile -->
+<header class="hidden md:flex justify-between items-center px-container-margin h-16 w-full max-w-7xl mx-auto bg-surface dark:bg-surface border-b border-outline-variant fixed top-0 left-0 right-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="menu">menu</span>
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">MediTrack</span>
+</div>
+<nav class="flex items-center gap-6">
+<a class="font-label-md text-label-md flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span> Home
+            </a>
+<a class="font-label-md text-label-md flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="medication">medication</span> Medications
+            </a>
+<a class="font-label-md text-label-md flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span> History
+            </a>
+<a class="font-label-md text-label-md flex items-center gap-2 text-primary dark:text-primary border-b-2 border-primary pb-1" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span> Reports
+            </a>
+</nav>
+<span class="material-symbols-outlined text-primary dark:text-primary cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="notifications">notifications</span>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-7xl mx-auto px-container-margin pt-section-padding md:pt-24 space-y-stack-gap">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-section-padding">
+<h1 class="font-headline-xl text-headline-xl">Weekly Report</h1>
+<div class="flex items-center gap-2 bg-surface-container-high rounded-lg p-1 border border-outline-variant">
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<span class="font-label-md text-label-md px-2">Oct 16 - Oct 22</span>
+<button class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-gap">
+<!-- Adherence Score Card (Spans 1 col on LG) -->
+<div class="glass-panel p-card-padding flex flex-col items-center justify-center min-h-[300px]">
+<h2 class="font-headline-md text-headline-md mb-6 self-start">Adherence Score</h2>
+<div class="relative w-48 h-48">
+<svg class="circular-chart w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="circle-bg" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<path class="circle stroke-primary" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="81, 100"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-xl text-headline-xl text-primary">81%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Good</span>
+</div>
+</div>
+</div>
+<!-- Stats Grid (Spans 2 cols on LG) -->
+<div class="glass-panel p-card-padding lg:col-span-2">
+<h2 class="font-headline-md text-headline-md mb-6">Metrics Summary</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span> Scheduled
+                        </span>
+<span class="font-headline-lg text-headline-lg">21</span>
+</div>
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span> Verified
+                        </span>
+<span class="font-headline-lg text-headline-lg text-primary">17</span>
+</div>
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-outline opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">help</span> Uncertain
+                        </span>
+<span class="font-headline-lg text-headline-lg text-outline">2</span>
+</div>
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-error opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-error">cancel</span> Missed
+                        </span>
+<span class="font-headline-lg text-headline-lg text-error">2</span>
+</div>
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-tertiary opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span> Delayed
+                        </span>
+<span class="font-headline-lg text-headline-lg text-tertiary">1</span>
+</div>
+<!-- Stat Item -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col justify-between h-24 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-secondary opacity-5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">warning</span> Anomalies
+                        </span>
+<span class="font-headline-lg text-headline-lg text-secondary">3</span>
+</div>
+</div>
+</div>
+<!-- Weekly Trend Chart (Spans full width) -->
+<div class="glass-panel p-card-padding lg:col-span-3">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md">Weekly Trend</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="font-label-sm text-label-sm">Taken</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-error"></span><span class="font-label-sm text-label-sm">Missed</span></div>
+</div>
+</div>
+<div class="bar-chart-container border-b border-outline-variant pb-2">
+<!-- Mon -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">M</span>
+</div>
+<!-- Tue -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 66%;"></div>
+<div class="bar-fill error" style="height: 33%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+</div>
+<!-- Wed -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W</span>
+</div>
+<!-- Thu -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 33%;"></div>
+<div class="bar-fill error" style="height: 33%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+</div>
+<!-- Fri -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">F</span>
+</div>
+<!-- Sat -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 100%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S</span>
+</div>
+<!-- Sun -->
+<div class="bar-col">
+<div class="bar-wrapper">
+<div class="bar-fill success" style="height: 66%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S</span>
+</div>
+</div>
+</div>
+<!-- Anomaly Section (Spans full width) -->
+<div class="glass-panel p-card-padding lg:col-span-3">
+<h2 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">warning</span> Unusual Events This Week
+                </h2>
+<div class="space-y-4">
+<!-- Event 1 -->
+<div class="flex items-start gap-4 p-4 bg-surface rounded-lg border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center flex-shrink-0 border border-error/20">
+<span class="material-symbols-outlined text-error text-[20px]">block</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-[16px]">Multiple Missed Doses</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Lisinopril missed on Tuesday and Thursday evenings.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant self-start">High Priority</span>
+</div>
+<!-- Event 2 -->
+<div class="flex items-start gap-4 p-4 bg-surface rounded-lg border border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center flex-shrink-0 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-[20px]">schedule</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-[16px]">Delayed Administration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Metformin taken 3 hours late on Sunday.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant self-start">Medium Priority</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container docked full-width bottom-0 z-50 shadow-lg fixed w-full flex justify-around items-center h-20 pb-safe px-4 border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span class="font-label-sm text-label-sm mt-1">Medications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:text-primary transition-colors Active: scale-110 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

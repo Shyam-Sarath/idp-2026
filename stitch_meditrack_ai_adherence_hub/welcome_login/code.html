@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediTrack - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c2c6d5",
+                      "surface-container-high": "#1c2b3c",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-dim": "#051424",
+                      "background": "#051424",
+                      "surface-bright": "#2c3a4c",
+                      "on-secondary": "#2a3041",
+                      "on-secondary-fixed": "#151b2b",
+                      "secondary-fixed-dim": "#c0c6dc",
+                      "primary-container": "#508ff8",
+                      "on-tertiary-container": "#242939",
+                      "inverse-on-surface": "#233143",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#afb4ca",
+                      "tertiary-fixed-dim": "#c2c6db",
+                      "on-primary": "#002f68",
+                      "surface-container-lowest": "#010f1f",
+                      "error": "#ffb4ab",
+                      "tertiary": "#c2c6db",
+                      "secondary-fixed": "#dde2f8",
+                      "on-tertiary": "#2b3040",
+                      "primary-fixed-dim": "#acc7ff",
+                      "surface-container-low": "#0d1c2d",
+                      "primary": "#acc7ff",
+                      "on-tertiary-fixed": "#161b2b",
+                      "outline": "#8c909e",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#c0c6dc",
+                      "on-primary-container": "#00285b",
+                      "error-container": "#93000a",
+                      "outline-variant": "#424753",
+                      "surface-tint": "#acc7ff",
+                      "surface": "#051424",
+                      "inverse-surface": "#d4e4fa",
+                      "surface-container": "#122131",
+                      "tertiary-container": "#8c90a4",
+                      "on-secondary-fixed-variant": "#404658",
+                      "tertiary-fixed": "#dee1f7",
+                      "secondary-container": "#404658",
+                      "surface-container-highest": "#273647",
+                      "on-background": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "inverse-primary": "#005bbf",
+                      "on-primary-fixed": "#001a40",
+                      "on-primary-fixed-variant": "#004492",
+                      "surface-variant": "#273647",
+                      "on-tertiary-fixed-variant": "#414658"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-padding": "16px",
+                      "container-margin": "20px",
+                      "section-padding": "24px",
+                      "inline-gap": "12px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background: linear-gradient(135deg, #0A0F1E 0%, #0d1c2d 100%);
+        }
+        .glass-card {
+            background: rgba(19, 25, 41, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #1E293B;
+        }
+        .role-card-active {
+            border-color: #508ff8;
+            box-shadow: inset 0 0 20px rgba(80, 143, 248, 0.1);
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col justify-center items-center px-container-margin py-section-padding antialiased font-body-md overflow-hidden relative">
+<!-- Decorative ambient glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="w-full max-w-md w-full relative z-10 flex flex-col items-center">
+<!-- Header / Logo -->
+<div class="text-center mb-8 flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-white text-[32px]" data-icon="medication" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">MediTrack</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Smart Medication. Verified.</p>
+</div>
+<!-- Role Selection -->
+<div class="w-full mb-6 space-y-4">
+<button class="w-full text-left glass-card rounded-xl p-card-padding flex items-center gap-4 transition-all duration-200 hover:border-outline role-card-active group focus:outline-none">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Patient</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your medications</p>
+</div>
+</button>
+<button class="w-full text-left glass-card rounded-xl p-card-padding flex items-center gap-4 transition-all duration-200 hover:border-outline focus:outline-none group">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Caregiver</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor a patient remotely</p>
+</div>
+</button>
+</div>
+<!-- Login Form -->
+<form class="w-full space-y-stack-gap">
+<div class="space-y-4">
+<div>
+<label class="sr-only" for="email">Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="mail">mail</span>
+</div>
+<input class="w-full bg-[#131929] border border-[#1E293B] rounded-xl py-3 pl-10 pr-4 text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md text-body-md" id="email" name="email" placeholder="Email address" type="email"/>
+</div>
+</div>
+<div>
+<label class="sr-only" for="password">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+</div>
+<input class="w-full bg-[#131929] border border-[#1E293B] rounded-xl py-3 pl-10 pr-4 text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md text-body-md" id="password" name="password" placeholder="Password" type="password"/>
+</div>
+</div>
+</div>
+<button class="w-full bg-[#4F8EF7] hover:bg-[#3b78df] text-white font-headline-md text-headline-md rounded-xl py-3 px-4 shadow-lg shadow-primary-container/20 transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-background" type="submit">
+                Sign In
+            </button>
+</form>
+<!-- Footer -->
+<div class="mt-8 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Don't have an account? 
+                <a class="text-primary hover:text-primary-container font-headline-md text-body-md ml-1 transition-colors" href="#">Register</a>
+</p>
+</div>
+</div>
+<script>
+        // Simple role selection interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleButtons = document.querySelectorAll('button.glass-card');
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    roleButtons.forEach(b => b.classList.remove('role-card-active'));
+                    btn.classList.add('role-card-active');
+                });
+            });
+        });
+    </script>
+</body></html>
