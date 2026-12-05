@@ -1,134 +1,245 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback} from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  SafeAreaView, StatusBar,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  SafeAreaView,
+  StatusBar,
+  ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import {Colors} from '../theme/colors';
+import {useAuth} from '../context/AuthContext';
+import {useMockMode} from '../context/MockModeContext';
+import {fetchMedicationEvents} from '../services/medicationEventService';
+import {fetchSensorEvents} from '../services/sensorEventService';
+import {computeReportMetrics, ReportMetrics} from '../utils/reportMetrics';
+import DemoModeBanner from '../components/DemoModeBanner';
 
-const WEEK_DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-const BAR_DATA = [
-  {taken: 100, missed: 0},
-  {taken: 66, missed: 33},
-  {taken: 100, missed: 0},
-  {taken: 33, missed: 33},
-  {taken: 100, missed: 0},
-  {taken: 100, missed: 0},
-  {taken: 66, missed: 0},
-];
+export default function ReportsScreen() {
+  const {user} = useAuth();
+  const {isMockMode, demoMedicationEvents, demoSensorEvents} = useMockMode();
 
-const STATS = [
-  {label: 'Scheduled', value: '21', icon: '📅', color: Colors.onSurface},
-  {label: 'Verified', value: '17', icon: '✅', color: Colors.primary},
-  {label: 'Uncertain', value: '2', icon: '❓', color: Colors.outline},
-  {label: 'Missed', value: '2', icon: '❌', color: Colors.error},
-  {label: 'Delayed', value: '1', icon: '⏰', color: Colors.tertiary},
-  {label: 'Anomalies', value: '3', icon: '⚠️', color: Colors.secondary},
-];
+  const [metrics, setMetrics] = useState<ReportMetrics>(() =>
+    computeReportMetrics([], []),
+  );
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-const ANOMALY_EVENTS = [
-  {name: 'Atorvastatin 20mg', scheduled: '08:00 PM', detected: '02:00 AM'},
-];
+  const loadReports = useCallback(async () => {
+    setErrorMsg('');
+    if (isMockMode) {
+      setMetrics(
+        computeReportMetrics(demoMedicationEvents, demoSensorEvents),
+      );
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
 
-interface ReportsScreenProps {}
+    if (!user) {
+      setMetrics(computeReportMetrics([], []));
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
 
-export default function ReportsScreen({}: ReportsScreenProps) {
-  const [weekLabel] = useState('Aug 18 – Aug 24');
+    const since = new Date();
+    since.setDate(since.getDate() - 30);
+    since.setHours(0, 0, 0, 0);
+
+    const [evtRes, sensorRes] = await Promise.all([
+      fetchMedicationEvents(user.id, {sinceIso: since.toISOString(), limit: 200}),
+      fetchSensorEvents(user.id, undefined, 200),
+    ]);
+
+    if (evtRes.error) {
+      setErrorMsg(evtRes.error);
+    } else if (sensorRes.error) {
+      setErrorMsg(sensorRes.error);
+    }
+
+    setMetrics(computeReportMetrics(evtRes.events, sensorRes.events));
+    setLoading(false);
+    setRefreshing(false);
+  }, [isMockMode, user, demoMedicationEvents, demoSensorEvents]);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadReports();
+    }, [loadReports]),
+  );
+
+  const maxDaily = Math.max(
+    1,
+    ...metrics.dailyTrends.map(d => d.total),
+  );
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <StatusBar barStyle="light-content" />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => {
+              setRefreshing(true);
+              loadReports();
+            }}
+            tintColor={Colors.primary}
+          />
+        }>
+        {isMockMode && <DemoModeBanner />}
 
-        {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>Weekly Report</Text>
-          <View style={styles.weekSelector}>
-            <TouchableOpacity><Text style={styles.chevron}>‹</Text></TouchableOpacity>
-            <Text style={styles.weekLabel}>{weekLabel}</Text>
-            <TouchableOpacity><Text style={styles.chevron}>›</Text></TouchableOpacity>
-          </View>
+          <Text style={styles.title}>Prototype Event Statistics</Text>
+          <Text style={styles.subtitle}>Last 30 days</Text>
         </View>
 
-        {/* Adherence Score Card */}
-        <View style={[styles.card, styles.adherenceCard]}>
-          <Text style={styles.cardTitle}>Adherence Score</Text>
-          <View style={styles.adherenceRing}>
-            <View style={styles.ringOuter}>
-              <View style={styles.ringArcBlue} />
-              <View style={styles.ringCenter}>
-                <Text style={styles.ringPct}>81%</Text>
-                <Text style={styles.ringLabel}>Good</Text>
-              </View>
-            </View>
-          </View>
-        </View>
-
-        {/* Stats Grid */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Metrics Summary</Text>
-          <View style={styles.statsGrid}>
-            {STATS.map((stat, i) => (
-              <View key={i} style={styles.statCell}>
-                <Text style={styles.statIcon}>{stat.icon} <Text style={styles.statCellLabel}>{stat.label}</Text></Text>
-                <Text style={[styles.statCellValue, {color: stat.color}]}>{stat.value}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {/* Weekly Trend Chart */}
-        <View style={styles.card}>
-          <View style={styles.chartHeader}>
-            <Text style={styles.cardTitle}>Weekly Trend</Text>
-            <View style={styles.chartLegend}>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, {backgroundColor: Colors.accent}]} />
-                <Text style={styles.legendText}>Taken</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, {backgroundColor: Colors.error}]} />
-                <Text style={styles.legendText}>Missed</Text>
-              </View>
-            </View>
-          </View>
-          <View style={styles.barChart}>
-            {BAR_DATA.map((bar, i) => (
-              <View key={i} style={styles.barCol}>
-                <View style={styles.barWrapper}>
-                  {bar.missed > 0 && (
-                    <View style={[styles.barFill, {height: `${bar.missed}%` as any, backgroundColor: Colors.error}]} />
-                  )}
-                  <View style={[styles.barFill, {height: `${bar.taken}%` as any, backgroundColor: Colors.accent}]} />
-                </View>
-                <Text style={styles.barDay}>{WEEK_DAYS[i]}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        {/* Anomaly Section */}
-        <View style={styles.card}>
-          <Text style={[styles.cardTitle, {flexDirection: 'row'}]}>
-            ⚠️ Unusual Events This Week
+        <View style={styles.disclaimerBox}>
+          <Text style={styles.disclaimerText}>
+            Prototype event statistics reflect recorded sensor and medication
+            events only — not medically confirmed swallowing or clinical
+            adherence.
           </Text>
-          {ANOMALY_EVENTS.length === 0 ? (
-            <Text style={styles.noAnomalies}>No anomalies detected this week. ✅</Text>
-          ) : (
-            ANOMALY_EVENTS.map((ev, i) => (
-              <View key={i} style={styles.anomalyCard}>
-                <Text style={styles.anomalyMed}>{ev.name}</Text>
-                <View style={styles.anomalyTimes}>
-                  <Text style={styles.anomalyTimeLabel}>Scheduled: <Text style={styles.anomalyTimeVal}>{ev.scheduled}</Text></Text>
-                  <Text style={styles.anomalyTimeLabel}>Detected:  <Text style={[styles.anomalyTimeVal, {color: Colors.error}]}>{ev.detected}</Text></Text>
-                </View>
-                <Text style={styles.anomalyNote}>
-                  This event was identified as unusual compared with the historical medication pattern.
+        </View>
+
+        {errorMsg ? (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>⚠️ {errorMsg}</Text>
+          </View>
+        ) : null}
+
+        {loading ? (
+          <ActivityIndicator
+            color={Colors.primary}
+            size="large"
+            style={styles.loader}
+          />
+        ) : (
+          <>
+            {/* Recorded Medication-Event Completion */}
+            <View style={[styles.card, styles.completionCard]}>
+              <Text style={styles.cardTitle}>
+                Recorded Medication-Event Completion
+              </Text>
+              <View style={styles.ringOuter}>
+                <Text style={styles.ringPct}>
+                  {metrics.completionRatePct}%
+                </Text>
+                <Text style={styles.ringLabel}>
+                  {metrics.totalEvents === 0
+                    ? 'No events'
+                    : `${metrics.totalEvents} recorded`}
                 </Text>
               </View>
-            ))
-          )}
-        </View>
+            </View>
 
+            {/* Events by Status */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Events by Status</Text>
+              <View style={styles.statsGrid}>
+                {(
+                  [
+                    ['verified', Colors.verified],
+                    ['weight_detected', Colors.primary],
+                    ['visually_detected', Colors.primary],
+                    ['opened', Colors.accent],
+                    ['uncertain', Colors.uncertain],
+                    ['missed', Colors.missed],
+                    ['unexpected', Colors.outline],
+                    ['pending', Colors.onSurfaceVariant],
+                  ] as const
+                ).map(([statusKey, color]) => (
+                  <View key={statusKey} style={styles.statCell}>
+                    <Text style={styles.statCellLabel}>
+                      {statusKey.replace(/_/g, ' ')}
+                    </Text>
+                    <Text style={[styles.statCellValue, {color}]}>
+                      {metrics.statusCounts[statusKey]}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* Events by Compartment */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Events by Compartment</Text>
+              <View style={styles.compRow}>
+                {(['Breakfast', 'Lunch', 'Dinner', 'Other'] as const).map(
+                  slot => (
+                    <View key={slot} style={styles.compCell}>
+                      <Text style={styles.compLabel}>{slot}</Text>
+                      <Text style={styles.compValue}>
+                        {metrics.compartmentCounts[slot]}
+                      </Text>
+                    </View>
+                  ),
+                )}
+              </View>
+            </View>
+
+            {/* Sensor Event Counts */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>
+                Sensor Event Counts ({metrics.sensorEventTotal})
+              </Text>
+              {metrics.sensorEventTotal === 0 ? (
+                <Text style={styles.emptyText}>
+                  No sensor events recorded yet.
+                </Text>
+              ) : (
+                Object.entries(metrics.sensorCountsByType).map(
+                  ([type, count]) => (
+                    <View key={type} style={styles.sensorCountRow}>
+                      <Text style={styles.sensorTypeLabel}>{type}</Text>
+                      <Text style={styles.sensorTypeVal}>{count}</Text>
+                    </View>
+                  ),
+                )
+              )}
+            </View>
+
+            {/* Daily Event Trends */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Daily Event Trends (7 Days)</Text>
+              <View style={styles.barChart}>
+                {metrics.dailyTrends.map(day => {
+                  const pct =
+                    metrics.totalEvents === 0
+                      ? 0
+                      : Math.round((day.total / maxDaily) * 100);
+                  return (
+                    <View key={day.dateKey} style={styles.barCol}>
+                      <Text style={styles.barCount}>{day.total}</Text>
+                      <View style={styles.barWrapper}>
+                        <View
+                          style={[
+                            styles.barFill,
+                            {
+                              height: `${pct}%`,
+                              backgroundColor:
+                                day.missedOrUncertain > day.recordedPositive
+                                  ? Colors.uncertain
+                                  : Colors.accent,
+                            },
+                          ]}
+                        />
+                      </View>
+                      <Text style={styles.barDay}>{day.dayLabel}</Text>
+                    </View>
+                  );
+                })}
+              </View>
+            </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -136,70 +247,120 @@ export default function ReportsScreen({}: ReportsScreenProps) {
 
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: Colors.background},
-  content: {padding: 20, paddingBottom: 100, gap: 16},
-  header: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
-  title: {fontSize: 26, fontWeight: '700', color: Colors.onSurface},
-  weekSelector: {
-    flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: Colors.surfaceContainerHigh, borderRadius: 8,
-    paddingHorizontal: 8, paddingVertical: 6,
-    borderWidth: 1, borderColor: Colors.outlineVariant,
+  content: {padding: 20, paddingBottom: 100, gap: 14},
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
   },
-  chevron: {fontSize: 18, color: Colors.onSurfaceVariant, fontWeight: '600'},
-  weekLabel: {fontSize: 12, color: Colors.onSurface, fontWeight: '500'},
-  card: {backgroundColor: '#131929', borderWidth: 1, borderColor: Colors.cardBorder, borderRadius: 16, padding: 16},
-  cardTitle: {fontSize: 17, fontWeight: '600', color: Colors.onSurface, marginBottom: 16},
-  adherenceCard: {alignItems: 'center'},
-  adherenceRing: {alignItems: 'center'},
+  title: {fontSize: 22, fontWeight: '700', color: Colors.onSurface, flex: 1},
+  subtitle: {fontSize: 12, color: Colors.onSurfaceVariant},
+  disclaimerBox: {
+    backgroundColor: 'rgba(79,142,247,0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(172,199,255,0.3)',
+    borderRadius: 12,
+    padding: 12,
+  },
+  disclaimerText: {fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 18},
+  errorBox: {
+    backgroundColor: 'rgba(147,0,10,0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,180,171,0.35)',
+    borderRadius: 10,
+    padding: 12,
+  },
+  errorText: {color: Colors.error, fontSize: 13},
+  loader: {marginVertical: 40},
+  card: {
+    backgroundColor: '#131929',
+    borderWidth: 1,
+    borderColor: Colors.cardBorder,
+    borderRadius: 16,
+    padding: 16,
+    gap: 12,
+  },
+  cardTitle: {fontSize: 16, fontWeight: '600', color: Colors.onSurface},
+  completionCard: {alignItems: 'center'},
   ringOuter: {
-    width: 140, height: 140, borderRadius: 70, borderWidth: 10,
-    borderColor: Colors.cardBorder, alignItems: 'center', justifyContent: 'center',
-    position: 'relative',
+    width: 132,
+    height: 132,
+    borderRadius: 66,
+    borderWidth: 8,
+    borderColor: Colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
   },
-  ringArcBlue: {
-    position: 'absolute', width: 140, height: 140, borderRadius: 70,
-    borderWidth: 10, borderColor: Colors.accent,
-    borderBottomColor: 'transparent', borderRightColor: 'transparent',
-    transform: [{rotate: '-45deg'}],
-  },
-  ringCenter: {alignItems: 'center'},
   ringPct: {fontSize: 26, fontWeight: '700', color: Colors.primary},
   ringLabel: {fontSize: 12, color: Colors.onSurfaceVariant},
-  statsGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 10},
+  statsGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 8},
   statCell: {
-    flex: 1, minWidth: '44%', backgroundColor: Colors.surface,
-    borderWidth: 1, borderColor: Colors.outlineVariant,
-    borderRadius: 10, padding: 14, gap: 8,
-    justifyContent: 'space-between', height: 80,
+    flex: 1,
+    minWidth: '45%',
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.outlineVariant,
+    borderRadius: 10,
+    padding: 12,
+    gap: 4,
   },
-  statIcon: {fontSize: 12, color: Colors.onSurfaceVariant},
-  statCellLabel: {fontSize: 12, fontWeight: '500', color: Colors.onSurfaceVariant},
-  statCellValue: {fontSize: 22, fontWeight: '700'},
-  chartHeader: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16},
-  chartLegend: {flexDirection: 'row', gap: 12},
-  legendItem: {flexDirection: 'row', alignItems: 'center', gap: 6},
-  legendDot: {width: 10, height: 10, borderRadius: 5},
-  legendText: {fontSize: 11, color: Colors.onSurface},
+  statCellLabel: {
+    fontSize: 12,
+    color: Colors.onSurfaceVariant,
+    textTransform: 'capitalize',
+  },
+  statCellValue: {fontSize: 20, fontWeight: '700'},
+  compRow: {flexDirection: 'row', gap: 8},
+  compCell: {
+    flex: 1,
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.outlineVariant,
+    borderRadius: 10,
+    padding: 10,
+    alignItems: 'center',
+    gap: 4,
+  },
+  compLabel: {fontSize: 11, color: Colors.onSurfaceVariant},
+  compValue: {fontSize: 18, fontWeight: '700', color: Colors.primary},
+  emptyText: {fontSize: 13, color: Colors.outline},
+  sensorCountRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 6,
+    borderTopWidth: 1,
+    borderTopColor: Colors.cardBorder,
+  },
+  sensorTypeLabel: {fontSize: 13, color: Colors.onSurfaceVariant},
+  sensorTypeVal: {fontSize: 14, fontWeight: '700', color: Colors.primary},
   barChart: {
-    flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between',
-    height: 120, paddingTop: 20, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant,
-    paddingBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    height: 130,
+    paddingTop: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.outlineVariant,
+    paddingBottom: 6,
   },
-  barCol: {flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 6, height: '100%'},
+  barCol: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 4,
+    height: '100%',
+  },
+  barCount: {fontSize: 10, color: Colors.onSurfaceVariant},
   barWrapper: {
-    width: 10, borderRadius: 999, backgroundColor: Colors.cardBorder,
-    height: '100%', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'hidden',
+    width: 10,
+    borderRadius: 999,
+    backgroundColor: Colors.cardBorder,
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
   },
   barFill: {width: '100%', borderRadius: 999},
   barDay: {fontSize: 11, color: Colors.onSurfaceVariant},
-  noAnomalies: {fontSize: 14, color: Colors.onSurfaceVariant},
-  anomalyCard: {
-    backgroundColor: 'rgba(255,180,171,0.05)', borderWidth: 1,
-    borderColor: 'rgba(255,180,171,0.2)', borderRadius: 12, padding: 14, gap: 6,
-  },
-  anomalyMed: {fontSize: 15, fontWeight: '600', color: Colors.onSurface},
-  anomalyTimes: {gap: 2},
-  anomalyTimeLabel: {fontSize: 12, color: Colors.onSurfaceVariant},
-  anomalyTimeVal: {color: Colors.onSurface, fontWeight: '500'},
-  anomalyNote: {fontSize: 12, color: Colors.onSurfaceVariant, lineHeight: 18, marginTop: 4},
 });

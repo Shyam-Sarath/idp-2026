@@ -29,7 +29,7 @@ export default function AlertsScreen({navigation}: AlertsScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" />
 
       {/* Top Bar */}
       <View style={styles.topBar}>

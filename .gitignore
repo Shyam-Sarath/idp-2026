@@ -1,0 +1,26 @@
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Supabase CLI local temp state
+supabase/.temp/
+.supabase/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.jsbundle
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

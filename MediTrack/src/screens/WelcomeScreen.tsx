@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -7,239 +7,246 @@ import {
   TextInput,
   StatusBar,
   SafeAreaView,
+  Alert,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from 'react-native';
 import {Colors} from '../theme/colors';
+import {useAuth} from '../context/AuthContext';
+import {useMockMode} from '../context/MockModeContext';
 
 interface WelcomeScreenProps {
-  navigation: any;
+  navigation: {
+    navigate: (screen: string) => void;
+  };
 }
 
 export default function WelcomeScreen({navigation}: WelcomeScreenProps) {
-  const [selectedRole, setSelectedRole] = React.useState<'patient' | 'caregiver'>('patient');
+  const {signIn, signUp, authError} = useAuth();
+  const {setMockMode} = useMockMode();
+  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  async function handleSignIn() {
+    if (!email.trim() || !password.trim()) {
+      setErrorMsg('Please enter your email and password.');
+      return;
+    }
+    setLoading(true);
+    setErrorMsg('');
+    const {error} = await signIn(email.trim(), password);
+    setLoading(false);
+    if (error) {
+      setErrorMsg(error);
+    }
+    // Navigation is handled automatically by App.tsx auth state
+  }
+
+  async function handleSignUp() {
+    if (!fullName.trim() || !email.trim() || !password.trim()) {
+      setErrorMsg('Please fill in all fields.');
+      return;
+    }
+    if (password.length < 6) {
+      setErrorMsg('Password must be at least 6 characters.');
+      return;
+    }
+    setLoading(true);
+    setErrorMsg('');
+    const {error} = await signUp(email.trim(), password, fullName.trim());
+    setLoading(false);
+    if (error) {
+      setErrorMsg(error);
+    } else {
+      Alert.alert(
+        'Account Created!',
+        'Please check your email to confirm your account, then sign in.',
+        [{text: 'OK', onPress: () => setMode('signin')}],
+      );
+    }
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.flex}>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled">
 
-      {/* Logo & Tagline */}
-      <View style={styles.logoSection}>
-        <View style={styles.logoBox}>
-          <Text style={styles.logoIcon}>💊</Text>
-        </View>
-        <Text style={styles.appName}>MediTrack</Text>
-        <Text style={styles.tagline}>Smart Medication. Verified.</Text>
-      </View>
-
-      {/* Role Selection */}
-      <View style={styles.roleSection}>
-        <TouchableOpacity
-          style={[styles.roleCard, selectedRole === 'patient' && styles.roleCardActive]}
-          onPress={() => setSelectedRole('patient')}
-          activeOpacity={0.8}>
-          <View style={styles.roleIconCircle}>
-            <Text style={styles.roleEmoji}>🧑‍⚕️</Text>
+          {/* Logo & Tagline */}
+          <View style={styles.logoSection}>
+            <View style={styles.logoBox}>
+              <Text style={styles.logoIcon}>💊</Text>
+            </View>
+            <Text style={styles.appName}>MediTrack</Text>
+            <Text style={styles.tagline}>Smart Medication. Verified.</Text>
           </View>
-          <View style={styles.roleTextBlock}>
-            <Text style={styles.roleTitle}>Patient</Text>
-            <Text style={styles.roleSubtitle}>Manage your medications</Text>
-          </View>
-          {selectedRole === 'patient' && (
-            <View style={styles.roleCheckDot} />
-          )}
-        </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.roleCard, selectedRole === 'caregiver' && styles.roleCardActive]}
-          onPress={() => setSelectedRole('caregiver')}
-          activeOpacity={0.8}>
-          <View style={styles.roleIconCircle}>
-            <Text style={styles.roleEmoji}>👤</Text>
+          {/* Tab Toggle */}
+          <View style={styles.tabRow}>
+            <TouchableOpacity
+              style={[styles.tab, mode === 'signin' && styles.tabActive]}
+              onPress={() => {setMode('signin'); setErrorMsg('');}}>
+              <Text style={[styles.tabText, mode === 'signin' && styles.tabTextActive]}>
+                Sign In
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tab, mode === 'signup' && styles.tabActive]}
+              onPress={() => {setMode('signup'); setErrorMsg('');}}>
+              <Text style={[styles.tabText, mode === 'signup' && styles.tabTextActive]}>
+                Register
+              </Text>
+            </TouchableOpacity>
           </View>
-          <View style={styles.roleTextBlock}>
-            <Text style={styles.roleTitle}>Caregiver</Text>
-            <Text style={styles.roleSubtitle}>Monitor a patient remotely</Text>
+
+          {/* Form */}
+          <View style={styles.form}>
+            {mode === 'signup' && (
+              <View style={styles.inputWrapper}>
+                <Text style={styles.inputIcon}>👤</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Full Name"
+                  placeholderTextColor={Colors.outlineVariant}
+                  value={fullName}
+                  onChangeText={setFullName}
+                  autoCapitalize="words"
+                />
+              </View>
+            )}
+            <View style={styles.inputWrapper}>
+              <Text style={styles.inputIcon}>✉️</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Email address"
+                placeholderTextColor={Colors.outlineVariant}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                value={email}
+                onChangeText={setEmail}
+              />
+            </View>
+            <View style={styles.inputWrapper}>
+              <Text style={styles.inputIcon}>🔒</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Password"
+                placeholderTextColor={Colors.outlineVariant}
+                secureTextEntry
+                value={password}
+                onChangeText={setPassword}
+              />
+            </View>
+
+            {errorMsg || authError ? (
+              <View style={styles.errorBox}>
+                <Text style={styles.errorText}>⚠️ {errorMsg || authError}</Text>
+              </View>
+            ) : null}
+
+            {mode === 'signin' && (
+              <TouchableOpacity
+                style={styles.forgotLink}
+                onPress={() => navigation.navigate('ForgotPassword')}>
+                <Text style={styles.forgotLinkText}>Forgot password?</Text>
+              </TouchableOpacity>
+            )}
+
+            <TouchableOpacity
+              style={[styles.signInButton, loading && styles.signInButtonDisabled]}
+              onPress={mode === 'signin' ? handleSignIn : handleSignUp}
+              activeOpacity={0.85}
+              disabled={loading}>
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.signInText}>
+                  {mode === 'signin' ? 'Sign In' : 'Create Account'}
+                </Text>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.mockButton}
+              onPress={() => setMockMode(true)}
+              activeOpacity={0.85}>
+              <Text style={styles.mockButtonText}>
+                Preview in Demo/Mock Mode
+              </Text>
+            </TouchableOpacity>
           </View>
-          {selectedRole === 'caregiver' && (
-            <View style={styles.roleCheckDot} />
-          )}
-        </TouchableOpacity>
-      </View>
 
-      {/* Form */}
-      <View style={styles.form}>
-        <View style={styles.inputWrapper}>
-          <Text style={styles.inputIcon}>✉️</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Email address"
-            placeholderTextColor={Colors.outlineVariant}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-        </View>
-        <View style={styles.inputWrapper}>
-          <Text style={styles.inputIcon}>🔒</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Password"
-            placeholderTextColor={Colors.outlineVariant}
-            secureTextEntry
-          />
-        </View>
-        <TouchableOpacity
-          style={styles.signInButton}
-          onPress={() => navigation.navigate('Main')}
-          activeOpacity={0.85}>
-          <Text style={styles.signInText}>Sign In</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Footer */}
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>
-          Don't have an account?{' '}
-          <Text style={styles.registerLink}>Register</Text>
-        </Text>
-      </View>
+          <Text style={styles.disclaimer}>
+            Academic prototype — not a certified medical device.
+          </Text>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.background,
-    paddingHorizontal: 20,
-    justifyContent: 'center',
-  },
-  logoSection: {
-    alignItems: 'center',
-    marginBottom: 32,
-  },
+  flex: {flex: 1},
+  container: {flex: 1, backgroundColor: Colors.background},
+  scroll: {flexGrow: 1, paddingHorizontal: 20, paddingVertical: 32, justifyContent: 'center'},
+  logoSection: {alignItems: 'center', marginBottom: 36},
   logoBox: {
-    width: 64,
-    height: 64,
-    backgroundColor: Colors.primaryContainer,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
+    width: 72, height: 72, backgroundColor: Colors.primaryContainer,
+    borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: 14,
   },
-  logoIcon: {
-    fontSize: 32,
+  logoIcon: {fontSize: 36},
+  appName: {fontSize: 30, fontWeight: '700', color: Colors.primary, letterSpacing: -0.5, marginBottom: 4},
+  tagline: {fontSize: 14, color: Colors.onSurfaceVariant},
+  tabRow: {
+    flexDirection: 'row', backgroundColor: '#131929',
+    borderRadius: 12, borderWidth: 1, borderColor: Colors.cardBorder,
+    marginBottom: 20, padding: 4,
   },
-  appName: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: Colors.primary,
-    letterSpacing: -0.5,
-    marginBottom: 4,
-  },
-  tagline: {
-    fontSize: 14,
-    color: Colors.onSurfaceVariant,
-    fontWeight: '400',
-  },
-  roleSection: {
-    gap: 12,
-    marginBottom: 24,
-  },
-  roleCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(19, 25, 41, 0.7)',
-    borderWidth: 1,
-    borderColor: Colors.cardBorder,
-    borderRadius: 16,
-    padding: 16,
-    gap: 16,
-  },
-  roleCardActive: {
-    borderColor: Colors.primaryContainer,
-    shadowColor: Colors.primaryContainer,
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  roleIconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: Colors.surfaceContainerHigh,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  roleEmoji: {
-    fontSize: 22,
-  },
-  roleTextBlock: {
-    flex: 1,
-  },
-  roleTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: Colors.onSurface,
-    marginBottom: 2,
-  },
-  roleSubtitle: {
-    fontSize: 13,
-    color: Colors.onSurfaceVariant,
-  },
-  roleCheckDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: Colors.primaryContainer,
-  },
-  form: {
-    gap: 12,
-    marginBottom: 24,
-  },
+  tab: {flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 10},
+  tabActive: {backgroundColor: Colors.primaryContainer},
+  tabText: {fontSize: 14, fontWeight: '600', color: Colors.onSurfaceVariant},
+  tabTextActive: {color: Colors.primary},
+  form: {gap: 12, marginBottom: 24},
   inputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#131929',
-    borderWidth: 1,
-    borderColor: Colors.cardBorder,
-    borderRadius: 12,
-    paddingHorizontal: 14,
+    flexDirection: 'row', alignItems: 'center',
+    backgroundColor: '#131929', borderWidth: 1,
+    borderColor: Colors.cardBorder, borderRadius: 12, paddingHorizontal: 14,
   },
-  inputIcon: {
-    fontSize: 16,
-    marginRight: 10,
+  inputIcon: {fontSize: 16, marginRight: 10},
+  input: {flex: 1, height: 52, color: Colors.onSurface, fontSize: 15},
+  errorBox: {
+    backgroundColor: 'rgba(147,0,10,0.15)', borderWidth: 1,
+    borderColor: 'rgba(255,180,171,0.3)', borderRadius: 10, padding: 12,
   },
-  input: {
-    flex: 1,
-    height: 50,
-    color: Colors.onSurface,
-    fontSize: 14,
-  },
+  errorText: {color: '#ff7b72', fontSize: 13},
   signInButton: {
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.accent, borderRadius: 12, height: 52,
+    alignItems: 'center', justifyContent: 'center', marginTop: 4,
+    shadowColor: Colors.accent, shadowOpacity: 0.3, shadowRadius: 8, elevation: 4,
+  },
+  signInButtonDisabled: {opacity: 0.6},
+  signInText: {color: '#fff', fontSize: 16, fontWeight: '600'},
+  forgotLink: {alignSelf: 'flex-end', paddingVertical: 4},
+  forgotLinkText: {color: Colors.primary, fontSize: 13, fontWeight: '500'},
+  mockButton: {
     borderRadius: 12,
-    height: 50,
+    height: 46,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 4,
-    shadowColor: Colors.accent,
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
+    borderWidth: 1,
+    borderColor: Colors.cardBorder,
+    backgroundColor: Colors.surfaceContainer,
   },
-  signInText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  footer: {
-    alignItems: 'center',
-  },
-  footerText: {
-    color: Colors.onSurfaceVariant,
-    fontSize: 14,
-  },
-  registerLink: {
-    color: Colors.primary,
-    fontWeight: '600',
-  },
+  mockButtonText: {color: Colors.onSurfaceVariant, fontSize: 14, fontWeight: '600'},
+  disclaimer: {textAlign: 'center', color: Colors.outlineVariant, fontSize: 11, marginTop: 8},
 });

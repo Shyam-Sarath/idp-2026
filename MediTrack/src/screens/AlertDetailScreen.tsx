@@ -26,7 +26,7 @@ export default function AlertDetailScreen({navigation, route}: AlertDetailScreen
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" />
 
       <View style={styles.topBar}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
